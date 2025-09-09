@@ -1,0 +1,19 @@
+package com.proyectPr.generadorFactura.model;
+
+import lombok.*;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@ToString
+
+public class FacturaData {
+    private String code;
+    private String name;
+    private String last_name;
+    private String telfono;
+    private String email;
+    private String direccion;
+    private double total;
+}
