@@ -2,6 +2,8 @@ package com.proyectPr.generadorFactura.model;
 
 import lombok.*;
 
+import java.time.LocalDate;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -13,6 +15,7 @@ public class FacturaData {
     private String name;
     private String last_name;
     private String telfono;
+    private LocalDate fecha;
     private String email;
     private String direccion;
     private double total;
