@@ -5,6 +5,7 @@ import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
 import com.itextpdf.layout.element.Paragraph;
+import com.proyectPr.generadorFactura.controller.tools.Tools;
 import com.proyectPr.generadorFactura.model.FacturaData;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -18,7 +19,7 @@ import java.nio.charset.StandardCharsets;
 
 @RestController
 @RequestMapping("/api/factura")
-//@CrossOrigin(origins = "http://localhost:4321")
+@CrossOrigin(origins = "http://localhost:4321", exposedHeaders = "Content-Disposition")
 public class FacturaController {
 
     // creamos un flujo de salida en memoria
@@ -37,7 +38,7 @@ public class FacturaController {
         document.add(new Paragraph("Apellido Cliente: "+ facturaData.getLast_name()));
         document.add(new Paragraph("Fecha de Factura: "+ facturaData.getFecha()));
         document.add(new Paragraph("Direccion: "+ facturaData.getDireccion()));
-        document.add(new Paragraph("Telefono: "+facturaData.getTelfono()));
+        document.add(new Paragraph("Telefono: "+facturaData.getTelefono()));
         document.add(new Paragraph("Email: "+facturaData.getEmail()));
         document.add(new Paragraph("total: "+facturaData.getTotal()));
 
@@ -45,19 +46,17 @@ public class FacturaController {
         document.close();
 
         byte[] pdfBytes = baos.toByteArray();
-        String nombreF =  facturaData.getName()+ facturaData.getLast_name();
-        String nombreFactura = "Factura_"+nombreF+"_"+facturaData.getFecha()+".pdf";
-        String encodeFileName = URLEncoder.encode(nombreFactura, StandardCharsets.UTF_8.toString().replace("\\+", "%20"));
 
+        String nombreLimpio = Tools.replaceSpace(facturaData.getName());
+        String apellidoLimpio = Tools.replaceSpace(facturaData.getLast_name());
+        String fechaLimpia = String.valueOf(facturaData.getFecha()).replace("-", "");
 
-        // Configurar los encabezados de la respuesta HTTP
+        String nombreFactura = "Factura_" + nombreLimpio + "_" + apellidoLimpio + "_" + fechaLimpia + ".pdf";
+
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_PDF);
-        headers.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename="+encodeFileName);
-//        headers.setContentDispositionFormData("filename", nombreFactura);
+        headers.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + URLEncoder.encode(nombreFactura, StandardCharsets.UTF_8.toString()) + "\"");
 
-        // Enviar la respuesta con el PDF en el cuerpo
         return ResponseEntity.ok().headers(headers).body(pdfBytes);
-
     }
 }

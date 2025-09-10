@@ -14,7 +14,7 @@ public class FacturaData {
     private String code;
     private String name;
     private String last_name;
-    private String telfono;
+    private String telefono;
     private LocalDate fecha;
     private String email;
     private String direccion;

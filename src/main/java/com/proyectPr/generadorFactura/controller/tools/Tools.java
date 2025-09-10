@@ -1,6 +1,13 @@
 package com.proyectPr.generadorFactura.controller.tools;
 
-public class Tools {
+public final class Tools {
 
+    public static String replaceSpace(String str) {
+        return str.replaceAll(" ", "_");
+    }
+
+    public static String removeHyphens(String str) {
+        return str.replaceAll("-", "");
+    }
 
 }
